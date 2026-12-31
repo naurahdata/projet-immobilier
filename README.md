@@ -1,109 +1,165 @@
-# 🏠 Projet Immobilier — Analyse, Modélisation Multinomiale et MLOps
+# 🏠 Prédiction de la mise en location rapide d'un bien immobilier
+
+### Régression logistique binaire vs XGBoost — Application Streamlit et MLOps
 
 ## 1. Présentation du projet
 
-Ce projet consiste à développer une solution de Data Science et de MLOps appliquée au secteur immobilier au Congo.
+Ce projet de Data Science consiste à développer une solution intelligente permettant de prédire la probabilité qu'un bien immobilier soit loué rapidement en République du Congo.
 
-L'objectif est d'exploiter des données immobilières afin d'étudier les caractéristiques des logements, d'identifier les facteurs associés à leur location et de construire un système intelligent de classification et de scoring immobilier.
+Dans le secteur immobilier, la durée pendant laquelle un logement reste vacant représente un enjeu économique important pour les propriétaires et les agences immobilières. Une mise en location tardive peut entraîner des pertes financières et révéler un mauvais positionnement du bien sur le marché.
 
-Le projet suit une démarche complète, allant de l'audit et du nettoyage des données jusqu'à la modélisation prédictive, à l'évaluation des performances et au déploiement d'une application interactive avec Streamlit.
+L'objectif est de construire des modèles de Machine Learning capables d'identifier les caractéristiques qui favorisent une location rapide et de comparer leurs performances.
 
-## 2. Objectifs du projet
+Le projet associe analyse statistique, apprentissage supervisé, visualisation interactive et pratiques MLOps.
 
-Les principaux objectifs sont :
+**Important :** le projet utilise une nouvelle base de données immobilières. Les traitements et les modèles seront adaptés à la structure réelle de cette base.
 
-- Auditer et nettoyer les données immobilières.
-- Réaliser une analyse exploratoire des données (EDA).
-- Étudier les relations entre les variables numériques et catégorielles.
-- Réaliser une Analyse en Composantes Principales (ACP).
-- Réaliser une Analyse des Correspondances Multiples (ACM).
-- Développer un modèle de régression logistique multinomiale.
-- Évaluer et interpréter les performances du modèle.
+## 2. Problématique
+
+Comment développer une application web intelligente permettant d'estimer la probabilité qu'un logement soit loué rapidement à partir de ses caractéristiques immobilières, tout en comparant plusieurs modèles prédictifs et en intégrant un système de surveillance de leurs performances ?
+
+## 3. Objectifs du projet
+
+Les objectifs principaux sont :
+
+- Auditer et nettoyer la nouvelle base de données immobilières.
+- Identifier et corriger les anomalies de saisie.
+- Traiter les valeurs manquantes et les valeurs extrêmes.
+- Réaliser une analyse statistique descriptive et exploratoire.
+- Étudier les relations entre les caractéristiques des biens et leur rapidité de location.
+- Réaliser une cartographie et des analyses multidimensionnelles.
+- Construire un modèle de régression logistique binaire.
+- Construire un modèle de boosting (XGBoost ou HistGradientBoosting).
+- Comparer les performances des modèles.
+- Interpréter les résultats à l'aide des coefficients et des Odds Ratios.
 - Développer une application interactive avec Streamlit.
-- Mettre en place une démarche MLOps intégrant la sauvegarde du modèle, le scoring et la surveillance des performances.
+- Mettre en place un dispositif de journalisation et de surveillance de dérive (MLOps).
 
-## 3. Méthodologie et avancement
-
-Le projet est organisé en plusieurs étapes.
+## 4. Méthodologie du projet
 
 ### Étape 1 — Audit et nettoyage des données
 
-- Inspection de la structure du jeu de données.
+- Inspection de la structure de la nouvelle base.
 - Vérification des types de variables.
 - Identification des valeurs manquantes.
-- Recherche des doublons et des incohérences.
-- Analyse et traitement des valeurs extrêmes.
-- Nettoyage et préparation des données.
-- Génération d'un rapport d'audit.
+- Détection des doublons.
+- Recherche des incohérences et des erreurs de saisie.
+- Analyse des valeurs extrêmes.
+- Nettoyage et harmonisation des variables.
+- Création de variables pertinentes pour la modélisation.
 
 ### Étape 2 — Analyse exploratoire des données (EDA)
 
-- Statistiques descriptives.
-- Analyse des distributions des variables.
-- Visualisation des variables numériques.
-- Analyse des variables catégorielles.
-- Étude des relations entre les variables.
-- Tests statistiques et analyses comparatives.
+- Calcul des statistiques descriptives.
+- Étude des distributions des variables.
+- Analyse des variables numériques et catégorielles.
+- Réalisation de tableaux croisés.
+- Tests statistiques du Chi-deux.
+- Tests de comparaison de moyennes ou de médianes.
+- Étude des relations entre les caractéristiques immobilières et la rapidité de location.
 
-### Étape 3 — Cartographie et analyses factorielles
+### Étape 3 — Cartographie et analyses multidimensionnelles
 
-- Exploration de la répartition géographique des logements.
-- Visualisation cartographique des biens immobiliers.
+- Visualisation géographique des biens immobiliers.
+- Cartographie interactive avec Streamlit.
 - Analyse en Composantes Principales (ACP).
 - Analyse des Correspondances Multiples (ACM).
-- Interprétation des axes factoriels et des inerties.
+- Interprétation des dimensions et des facteurs structurants.
 
 ### Étape 4 — Modélisation et évaluation
 
+Deux approches de classification binaire seront étudiées.
+
+**Modèle 1 : Régression logistique binaire**
+
 - Préparation des variables explicatives.
-- Construction d'un modèle de régression logistique multinomiale.
-- Entraînement et validation du modèle.
-- Évaluation avec des métriques adaptées à la classification multiclasse.
-- Analyse de la matrice de confusion.
-- Interprétation des résultats et des probabilités prédites.
+- Entraînement du modèle.
+- Analyse des coefficients.
+- Interprétation des Odds Ratios.
+- Évaluation des performances.
 
-### Étape 5 — Application Streamlit et MLOps
+**Modèle 2 : XGBoost / Gradient Boosting**
 
-- Développement d'une interface interactive.
-- Exploration des données et visualisation.
-- Simulation et scoring immobilier.
-- Sauvegarde et chargement des modèles.
+- Entraînement d'un modèle de boosting.
+- Optimisation éventuelle des hyperparamètres.
+- Évaluation des performances.
+- Comparaison avec la régression logistique.
+
+**Indicateurs d'évaluation :**
+
+- Accuracy.
+- Precision.
+- Recall.
+- F1-score.
+- ROC AUC.
+- Matrice de confusion.
+- Courbe ROC.
+
+### Étape 5 — Développement de l'application Streamlit
+
+L'application sera organisée en plusieurs pages :
+
+1. **Contexte et comparaison des modèles** : présentation du problème et des résultats.
+2. **Exploration et cartographie** : visualisations, carte interactive, ACP et ACM.
+3. **Évaluation des modèles** : métriques, courbes ROC et comparaison.
+4. **Simulateur immobilier** : saisie des caractéristiques d'un logement et estimation de sa probabilité de location rapide.
+5. **Journal d'audit et surveillance** : suivi des prédictions et détection des dérives.
+
+### Étape 6 — Mise en place du MLOps
+
+- Sauvegarde des modèles entraînés au format `.joblib`.
+- Sauvegarde des métadonnées au format `.json`.
+- Chargement des modèles sans réentraînement systématique.
 - Journalisation des prédictions.
-- Surveillance de la dérive des données et des prédictions.
-- Suivi des performances du système.
+- Suivi des probabilités produites.
+- Surveillance de la dérive des données (Data Drift).
+- Surveillance de la dérive des prédictions (Prediction Drift).
+- Utilisation du test de Kolmogorov-Smirnov pour les variables numériques.
+- Utilisation du Chi-deux pour les variables catégorielles.
+- Comparaison des distributions des scores prédits.
 
-## 4. Technologies utilisées
+## 5. Technologies et outils
 
 | Technologie | Utilisation |
 |---|---|
 | Python | Langage principal |
 | Pandas | Manipulation des données |
 | NumPy | Calcul numérique |
-| Scikit-learn | Prétraitement et modélisation |
+| Scikit-learn | Prétraitement, classification et évaluation |
+| XGBoost | Modèle de boosting |
+| Statsmodels | Analyse statistique et régression logistique |
 | Matplotlib | Visualisation |
 | Seaborn | Analyse graphique |
 | Plotly | Visualisations interactives |
+| Streamlit | Développement de l'application web |
 | Folium | Cartographie |
-| Streamlit | Application interactive |
 | Jupyter Notebook | Exploration et expérimentation |
-| Git et GitHub | Gestion du code et collaboration |
-| uv | Gestion des dépendances et de l'environnement |
+| Joblib | Sauvegarde des modèles |
+| Git et GitHub | Versionnement et collaboration |
+| uv | Gestion de l'environnement et des dépendances |
 
-## 5. Organisation du projet
+## 6. Organisation de l'équipe
+
+Le projet est réalisé par trois membres.
+
+| Membre | Responsabilités | Branche Git |
+|---|---|---|
+| Naura | Audit, nettoyage, analyse exploratoire, cartographie, ACP et ACM | `feature/naura-audit-eda-acp-acm` |
+| Matthieu | Régression logistique binaire, XGBoost/Boosting et évaluation comparative | `feature/matthieu-modelisation-evaluation` |
+| Wilfrid | Application Streamlit, intégration des modèles et MLOps | `feature/wilfrid-streamlit-mlops` |
+
+Chaque membre travaille sur sa branche personnelle. Les développements seront ensuite intégrés progressivement dans la branche principale `main` après vérification.
+
+## 7. Structure du projet
 
 ```text
 projet-immobilier/
 │
 ├── data/
 │   ├── raw/
-│   │   └── immobilier_location_rapide_projet2.sav
-│   │
 │   └── processed/
-│       └── immobilier_nettoye.csv
 │
 ├── notebooks/
-│   ├── Projet_immobilier_etapes_1_a_3.ipynb
-│   └── Projet_immobilier_etapes_1_a_4.ipynb
 │
 ├── src/
 │   ├── 01_audit_nettoyage.py
@@ -116,6 +172,12 @@ projet-immobilier/
 │   ├── point4/
 │   └── rapport_audit.json
 │
+├── models/
+│
+├── app/
+│
+├── tests/
+│
 ├── README.md
 ├── pyproject.toml
 ├── uv.lock
@@ -123,21 +185,9 @@ projet-immobilier/
 └── .python-version
 ```
 
-Les dossiers et scripts liés à la modélisation et à l'application Streamlit seront intégrés au fur et à mesure de l'avancement du projet.
+Les dossiers `models`, `app` et `tests` accueilleront progressivement les composants de modélisation, de déploiement et de validation.
 
-## 6. Organisation de l'équipe
-
-Le projet est réalisé par trois membres.
-
-| Membre | Responsabilités | Branche Git |
-|---|---|---|
-| Naura | Audit, nettoyage, EDA, cartographie, ACP et ACM | `feature/naura-audit-eda-acp-acm` |
-| Matthieu | Modélisation multinomiale et évaluation du modèle | `feature/matthieu-modelisation-evaluation` |
-| Wilfrid | Développement Streamlit et intégration MLOps | `feature/wilfrid-streamlit-mlops` |
-
-Chaque membre travaille sur sa propre branche afin de faciliter le développement parallèle et l'intégration des différentes parties.
-
-## 7. Installation du projet
+## 8. Installation et configuration
 
 ### Prérequis
 
@@ -149,11 +199,6 @@ Chaque membre travaille sur sa propre branche afin de faciliter le développemen
 
 ```bash
 git clone https://github.com/naurahdata/projet-immobilier.git
-```
-
-Accéder au dossier :
-
-```bash
 cd projet-immobilier
 ```
 
@@ -169,7 +214,7 @@ uv sync
 .venv\Scripts\Activate.ps1
 ```
 
-## 8. Exécution des scripts
+## 9. Exécution des premières analyses
 
 Depuis la racine du projet :
 
@@ -191,23 +236,25 @@ uv run python src/02_analyse_exploratoire.py
 uv run python src/03_cartographie_acp_acm.py
 ```
 
-Les résultats des analyses sont enregistrés dans le dossier `outputs/`.
+Les résultats sont enregistrés dans le dossier `outputs/`.
 
-## 9. Collaboration avec Git
+## 10. Collaboration Git et GitHub
 
-Pour récupérer les dernières modifications :
+La branche `main` constitue la branche principale du projet.
+
+Pour récupérer les dernières modifications de sa branche :
 
 ```bash
 git pull
 ```
 
-Pour travailler sur sa branche personnelle :
+Pour changer de branche :
 
 ```bash
 git switch nom-de-votre-branche
 ```
 
-Pour enregistrer et envoyer ses modifications :
+Pour enregistrer ses modifications :
 
 ```bash
 git add .
@@ -215,21 +262,24 @@ git commit -m "Description des modifications"
 git push
 ```
 
-L'intégration des travaux des membres se fera progressivement à travers des Pull Requests sur GitHub.
+Les travaux seront intégrés dans `main` à travers des Pull Requests après vérification.
 
-## 10. Résultat attendu
+## 11. Résultats attendus
 
-À la fin du projet, nous souhaitons obtenir une solution complète permettant :
+À la fin du projet, nous souhaitons disposer :
 
-- D'explorer et de comprendre les données immobilières.
-- D'identifier les caractéristiques importantes des logements.
-- De classer les biens immobiliers selon les segments de location étudiés.
-- D'obtenir des prédictions et des scores.
-- De visualiser les résultats dans une application Streamlit.
-- De surveiller le comportement du modèle dans le temps grâce aux mécanismes MLOps.
+- D'une base immobilière auditée et préparée.
+- D'une analyse statistique et exploratoire documentée.
+- D'une cartographie interactive des biens.
+- De deux modèles de classification binaire entraînés et comparés.
+- D'une interprétation des facteurs associés à la location rapide.
+- D'une application Streamlit permettant de réaliser des simulations.
+- D'un système de sauvegarde et de journalisation des prédictions.
+- D'un mécanisme de surveillance de la dérive des données et des prédictions.
 
 ---
 
-**Projet académique — Data Science et MLOps**  
-**Domaine : Immobilier au Congo**  
-**Équipe : Naura, Matthieu Pedro et Wilfrid**
+**Projet académique — Licence 3 Data Science**  
+**Domaine : Immobilier et Intelligence Artificielle**  
+**Thématique : Classification binaire, Machine Learning et MLOps**  
+**Équipe : Naura, Matthieu , pedro et Wilfrid**
