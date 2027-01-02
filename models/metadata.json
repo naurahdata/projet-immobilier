@@ -1,0 +1,182 @@
+{
+  "version": "2027-01-02 14:28",
+  "n_total": 500000,
+  "n_train": 375000,
+  "n_test": 125000,
+  "taux_rapide": 0.42,
+  "medianes_loyer_m2": {
+    "Appartement|Brazzaville": 4.530317855660321,
+    "Appartement|Dolisie": 2.75,
+    "Appartement|Ouesso": 2.3397791161977004,
+    "Appartement|Pointe-Noire": 5.31432545201669,
+    "Maison_individuelle|Brazzaville": 4.372277227722773,
+    "Maison_individuelle|Dolisie": 2.6498354875524335,
+    "Maison_individuelle|Ouesso": 2.2850256188710976,
+    "Maison_individuelle|Pointe-Noire": 5.159253945480631,
+    "Studio|Brazzaville": 5.2076502732240435,
+    "Studio|Dolisie": 3.1321839080459775,
+    "Studio|Ouesso": 2.6577777777777776,
+    "Studio|Pointe-Noire": 6.122448979591837,
+    "Villa|Brazzaville": 6.2038245445167695,
+    "Villa|Dolisie": 3.70892160231167,
+    "Villa|Ouesso": 3.1431543903454013,
+    "Villa|Pointe-Noire": 7.297731045932485
+  },
+  "mediane_loyer_m2_globale": 4.68168783537636,
+  "mediane_nb_pieces": 3.0,
+  "categories": {
+    "ville": [
+      "Brazzaville",
+      "Dolisie",
+      "Ouesso",
+      "Pointe-Noire"
+    ],
+    "type_bien": [
+      "Appartement",
+      "Maison_individuelle",
+      "Studio",
+      "Villa"
+    ],
+    "etat_bien": [
+      "Bon_etat",
+      "A Rénover",
+      "A_renover",
+      "Neuf"
+    ],
+    "groupe_ou_forage": [
+      "Non",
+      "Oui"
+    ],
+    "acces_route_bitumee": [
+      "Non",
+      "Oui"
+    ]
+  },
+  "features": [
+    "surface_m2",
+    "nb_pieces",
+    "distance_centre_km",
+    "prix_relatif",
+    "ville_Dolisie",
+    "ville_Ouesso",
+    "ville_Pointe-Noire",
+    "type_bien_Maison_individuelle",
+    "type_bien_Studio",
+    "type_bien_Villa",
+    "etat_bien_A Rénover",
+    "etat_bien_A_renover",
+    "etat_bien_Neuf",
+    "groupe_ou_forage_Oui",
+    "acces_route_bitumee_Oui"
+  ],
+  "odds_ratios": [
+    {
+      "variable": "surface_m2",
+      "coef_B": -0.0001314758902650011,
+      "odds_ratio": 0.9998685327523111
+    },
+    {
+      "variable": "nb_pieces",
+      "coef_B": 0.1400921188796557,
+      "odds_ratio": 1.1503797656715724
+    },
+    {
+      "variable": "distance_centre_km",
+      "coef_B": -0.08706653339535496,
+      "odds_ratio": 0.9166161080224146
+    },
+    {
+      "variable": "prix_relatif",
+      "coef_B": -0.020120954239394653,
+      "odds_ratio": 0.9800801212915988
+    },
+    {
+      "variable": "ville_Dolisie",
+      "coef_B": -0.12540478074645092,
+      "odds_ratio": 0.8821397571173074
+    },
+    {
+      "variable": "ville_Ouesso",
+      "coef_B": -0.5491381634710583,
+      "odds_ratio": 0.5774472611322626
+    },
+    {
+      "variable": "ville_Pointe-Noire",
+      "coef_B": 0.3083677891288743,
+      "odds_ratio": 1.3612015320100377
+    },
+    {
+      "variable": "type_bien_Maison_individuelle",
+      "coef_B": -0.4012594192569265,
+      "odds_ratio": 0.6694763634479234
+    },
+    {
+      "variable": "type_bien_Studio",
+      "coef_B": 0.43382497762780153,
+      "odds_ratio": 1.5431487589231587
+    },
+    {
+      "variable": "type_bien_Villa",
+      "coef_B": -1.3650220075751887,
+      "odds_ratio": 0.2553750557404934
+    },
+    {
+      "variable": "etat_bien_A Rénover",
+      "coef_B": -1.0109220984292397,
+      "odds_ratio": 0.36388328861639785
+    },
+    {
+      "variable": "etat_bien_A_renover",
+      "coef_B": -1.0494613661309327,
+      "odds_ratio": 0.35012628820710484
+    },
+    {
+      "variable": "etat_bien_Neuf",
+      "coef_B": 0.7457387098339199,
+      "odds_ratio": 2.1079980588592204
+    },
+    {
+      "variable": "groupe_ou_forage_Oui",
+      "coef_B": 0.5772866180361448,
+      "odds_ratio": 1.7811987951445998
+    },
+    {
+      "variable": "acces_route_bitumee_Oui",
+      "coef_B": 0.7408917153196335,
+      "odds_ratio": 2.097805325847418
+    }
+  ],
+  "importances": {
+    "surface_m2": 0.01538162212818861,
+    "nb_pieces": 0.012212305329740047,
+    "distance_centre_km": 0.026140131056308746,
+    "prix_relatif": 0.06162647157907486,
+    "ville_Dolisie": 0.015516987070441246,
+    "ville_Ouesso": 0.03556662052869797,
+    "ville_Pointe-Noire": 0.07450582087039948,
+    "type_bien_Maison_individuelle": 0.019363706931471825,
+    "type_bien_Studio": 0.007480778265744448,
+    "type_bien_Villa": 0.04985685274004936,
+    "etat_bien_A Rénover": 0.046550508588552475,
+    "etat_bien_A_renover": 0.22593390941619873,
+    "etat_bien_Neuf": 0.14846092462539673,
+    "groupe_ou_forage_Oui": 0.07190057635307312,
+    "acces_route_bitumee_Oui": 0.18950285017490387
+  },
+  "metriques": {
+    "Logit": {
+      "ROC AUC": 0.7157280734318555,
+      "Accuracy": 0.666552,
+      "F1-score": 0.5659269133436781,
+      "Recall": 0.5175428571428572,
+      "Precision": 0.6242906049674884
+    },
+    "XGBoost": {
+      "ROC AUC": 0.8123290909688012,
+      "Accuracy": 0.740912,
+      "F1-score": 0.6741588860270444,
+      "Recall": 0.6381523809523809,
+      "Precision": 0.7144715516506014
+    }
+  }
+}
